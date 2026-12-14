@@ -4,385 +4,348 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BoostX LLC. Grow step by step.</title>
-<meta name="description" content="See how a small local business can grow with more calls, more bookings and steadier sales.">
+<meta name="description" content="A scroll driven 3D story showing how a small local business grows with more calls, bookings and steadier sales.">
 <style>
-  :root{
-    --ink:#10233b; --muted:#52657d; --paper:#fffaf0; --blue:#1463ff; --cyan:#19c2d8;
-    --green:#16b364; --amber:#ffb020; --coral:#ff6b57; --violet:#7c5cff; --line:rgba(16,35,59,.14);
-    --shadow:0 24px 60px rgba(16,35,59,.18);
-  }
+  :root{--ink:#10233b;--muted:#52657d;--blue:#1463ff;--green:#16b364;--amber:#ffb020;--line:rgba(16,35,59,.14)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#dcefff;overflow-x:hidden}
-  a{color:inherit}
-  .preloader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0b1d33;color:#fff;transition:opacity .45s ease,visibility .45s;animation:prehide .5s ease 1.15s forwards;pointer-events:none}
-  @keyframes prehide{to{opacity:0;visibility:hidden}}
-  .preloader.done{opacity:0;visibility:hidden}
-  .preloader strong{font-size:28px;letter-spacing:.02em}
-  .preloader span{display:block;margin-top:8px;color:#bcd7ff;font-size:14px;text-align:center}
-  .loaderbar{width:150px;height:6px;margin:18px auto 0;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
-  .loaderbar i{display:block;height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--green));animation:load 1s ease-in-out infinite alternate}
-  @keyframes load{from{transform:translateX(-60%)}to{transform:translateX(190%)}}
-
-  .topbar{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;pointer-events:none}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.01em;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:99px;padding:8px 13px 8px 8px;backdrop-filter:blur(10px)}
-  .brandmark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue),var(--green));font-size:20px}
-  .topcta{pointer-events:auto;text-decoration:none;font-weight:800;font-size:14px;background:var(--ink);color:#fff;border-radius:99px;padding:11px 16px;box-shadow:0 10px 24px rgba(16,35,59,.22)}
-  .track{height:680vh;position:relative}
-  .stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;perspective:950px;background:linear-gradient(180deg,#bfe6ff 0%,#eaf7ff 48%,#fff3d6 100%)}
-  .stage:before{content:"";position:absolute;inset:auto -20% -28% -20%;height:52%;background:radial-gradient(ellipse at center,rgba(22,179,100,.28),transparent 68%);pointer-events:none}
-  .tunnel{position:absolute;inset:0;pointer-events:none;z-index:1;perspective:700px}
-  .tunnel i{position:absolute;left:50%;top:50%;border:3px solid rgba(20,99,255,.20);border-radius:42px;transform:translate(-50%,-50%);will-change:transform,opacity}
-  .tunnel i:nth-child(1){width:min(1180px,96vw);height:min(760px,86svh)}
-  .tunnel i:nth-child(2){width:min(980px,88vw);height:min(630px,76svh);border-color:rgba(25,194,216,.22)}
-  .tunnel i:nth-child(3){width:min(780px,78vw);height:min(500px,64svh);border-color:rgba(22,179,100,.20)}
-  .tunnel i:nth-child(4){width:min(580px,66vw);height:min(380px,52svh);border-color:rgba(255,176,32,.22)}
-  .floorgrid{position:absolute;left:-25%;right:-25%;bottom:-12%;height:46%;z-index:0;pointer-events:none;transform:rotateX(62deg);transform-origin:50% 100%;background:linear-gradient(rgba(20,99,255,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(20,99,255,.16) 2px,transparent 2px);background-size:64px 64px;mask-image:linear-gradient(180deg,transparent,#000 35%)}
-  .floatbadge{position:absolute;z-index:4;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:16px;padding:10px 13px;font-weight:900;font-size:14px;box-shadow:0 16px 34px rgba(16,35,59,.18)}
-  .floatbadge small{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-top:2px}
-  .fb1{right:clamp(16px,5vw,64px);top:clamp(84px,16vh,150px)}
-  .fb2{right:clamp(16px,8vw,110px);bottom:clamp(86px,16vh,150px)}
-  @media (max-width:680px){.floatbadge{display:none}}
-  .layer{position:absolute;inset:0;display:grid;place-items:center;padding:76px 16px 92px;opacity:0;visibility:hidden;transform-style:preserve-3d;will-change:transform,opacity}
-  .layer:first-child{opacity:1;visibility:visible}
-  .frame{position:relative;width:min(1120px,100%);height:min(720px,100%);border-radius:34px;overflow:hidden;background:var(--paper);border:10px solid rgba(255,255,255,.88);box-shadow:var(--shadow)}
-  .frame:after{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55);border-radius:24px;pointer-events:none}
-  .scene{position:absolute;inset:0}
-  .scene svg{width:100%;height:100%;display:block}
-  .copy{position:absolute;z-index:3;left:clamp(18px,4vw,48px);top:clamp(20px,5vh,52px);max-width:520px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 42px rgba(16,35,59,.14);backdrop-filter:blur(10px)}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#a8dcff 0%,#e6f6ff 52%,#fff0cf 100%);overflow-x:hidden}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .track{height:720vh;position:relative;pointer-events:none}
+  .topbar{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+  .brand{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:99px;padding:8px 14px 8px 8px;font-weight:900;backdrop-filter:blur(10px)}
+  .brandmark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;font-size:20px}
+  .topcta{border:0;cursor:pointer;background:var(--ink);color:#fff;border-radius:99px;padding:12px 17px;font:inherit;font-weight:900;box-shadow:0 12px 26px rgba(16,35,59,.25)}
+  .progress{position:fixed;z-index:30;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),#19c2d8,var(--green),var(--amber))}
+  .card{position:fixed;z-index:15;left:clamp(16px,4vw,52px);top:clamp(84px,13vh,128px);width:min(500px,calc(100vw - 32px));background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(16,35,59,.2);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+  .card.on{opacity:1;visibility:visible;transform:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
   .eyebrow:before{content:"";width:26px;height:3px;border-radius:99px;background:var(--amber)}
-  h1,h2{margin:10px 0 10px;line-height:.98;letter-spacing:-.035em}
-  h1{font-size:clamp(42px,7vw,82px)}
-  h2{font-size:clamp(36px,6vw,68px)}
-  .copy p{margin:0;color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.45}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .chip{background:#eef5ff;border:1px solid #d7e7ff;color:#174a8b;border-radius:99px;padding:8px 11px;font-size:13px;font-weight:800}
-  .statrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  h1,h2{margin:10px 0;line-height:.98;letter-spacing:-.035em}
+  h1{font-size:clamp(44px,7vw,80px)}h2{font-size:clamp(38px,6vw,66px)}
+  .card p{margin:0;color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.45}
+  .chips,.statrow,.ctarow{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+  .chip{background:#eef5ff;border:1px solid #d7e7ff;color:#174a8b;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:900}
   .stat{background:var(--ink);color:#fff;border-radius:18px;padding:13px 15px;min-width:132px}
-  .stat b{display:block;font-size:30px;line-height:1}
-  .stat span{display:block;margin-top:5px;color:#c8dcff;font-size:13px;line-height:1.3}
-  .example{display:inline-block;margin-top:8px;background:var(--amber);color:#3a2700;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-  .scrollhint{position:absolute;z-index:4;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,35,59,.88);color:#fff;border-radius:99px;padding:10px 15px;font-size:14px;font-weight:800;white-space:nowrap}
-  .controls{position:fixed;z-index:32;right:16px;bottom:16px;display:flex;gap:8px}
-  .controls button{appearance:none;border:0;cursor:pointer;border-radius:99px;padding:13px 17px;font:inherit;font-weight:900;box-shadow:0 12px 28px rgba(16,35,59,.22)}
-  .nextbtn{background:var(--green);color:#fff}
-  .skipbtn{background:rgba(255,255,255,.92);color:var(--ink);border:1px solid var(--line)!important}
-  .controls button:focus-visible,.topcta:focus-visible,.cta:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-  .dots{position:fixed;z-index:31;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:9px}
-  .dots i{width:9px;height:9px;border-radius:99px;background:rgba(16,35,59,.25);transition:transform .25s,background .25s}
-  .dots i.on{background:var(--blue);transform:scale(1.55)}
-  .progress{position:fixed;z-index:33;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green),var(--amber))}
-  .ctarow{display:flex;flex-wrap:wrap;gap:11px;margin-top:20px}
-  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;padding:14px 20px;text-decoration:none;font-weight:900}
-  .cta.primary{background:var(--blue);color:#fff;box-shadow:0 14px 30px rgba(20,99,255,.3)}
-  .cta.whatsapp{background:#18b957;color:#fff;box-shadow:0 14px 30px rgba(24,185,87,.28)}
+  .stat b{display:block;font-size:30px;line-height:1}.stat span{display:block;margin-top:5px;color:#c8dcff;font-size:13px}
+  .example{display:inline-block;margin-top:8px;background:var(--amber);color:#3a2700;border-radius:99px;padding:3px 8px;font-size:11px;font-style:normal;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-radius:99px;padding:14px 20px;text-decoration:none;font-weight:900;color:#fff}
+  .cta.primary{background:var(--blue);box-shadow:0 14px 30px rgba(20,99,255,.3)}
+  .cta.whatsapp{background:#18b957;box-shadow:0 14px 30px rgba(24,185,87,.28)}
   .smallnote{margin-top:12px!important;font-size:13px!important}
-  .lite .copy,.lite .brand{backdrop-filter:none}
-  .lite .frame{box-shadow:0 12px 28px rgba(16,35,59,.16)}
-
+  .hint{position:fixed;z-index:16;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(16,35,59,.9);color:#fff;border-radius:99px;padding:11px 16px;font-weight:900;white-space:nowrap;transition:opacity .3s}
+  .controls{position:fixed;z-index:22;right:16px;bottom:16px;display:flex;gap:8px}
+  .controls button{border:0;cursor:pointer;border-radius:99px;padding:14px 18px;font:inherit;font-weight:900;box-shadow:0 12px 28px rgba(16,35,59,.24)}
+  .next{background:var(--green);color:#fff}.skip{background:rgba(255,255,255,.94);color:var(--ink);border:1px solid var(--line)!important}
+  .dots{position:fixed;z-index:21;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:9px}
+  .dots i{width:9px;height:9px;border-radius:99px;background:rgba(16,35,59,.28);transition:.25s}
+  .dots i.on{background:var(--blue);transform:scale(1.55)}
+  .fallback{position:fixed;z-index:40;inset:auto 16px 86px 16px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(16,35,59,.25);display:none}
   @media (max-width:680px){
-    .topbar{padding:10px 12px}.topcta{font-size:13px;padding:10px 13px}.brand{font-size:14px}
-    .layer{padding:66px 10px 86px}.frame{border-width:6px;border-radius:26px;height:100%}
-    .copy{left:14px;right:14px;top:14px;max-width:none;padding:18px;border-radius:20px}
-    h1{font-size:44px}h2{font-size:38px}.copy p{font-size:16px}
-    .dots{display:none}.scrollhint{bottom:76px;font-size:13px}
-    .stat{min-width:118px;padding:11px 12px}.stat b{font-size:25px}
+    .topbar{padding:10px 12px}.brand{font-size:14px}.topcta{padding:10px 13px;font-size:13px}
+    .card{left:12px;right:12px;top:72px;width:auto;padding:19px;border-radius:22px}
+    h1{font-size:43px}h2{font-size:37px}.card p{font-size:16px}
+    .dots{display:none}.hint{bottom:78px;font-size:13px}
     .controls{left:12px;right:12px;bottom:12px}.controls button{flex:1}
+    .stat{min-width:118px}.stat b{font-size:25px}
   }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}.track{height:auto}.stage{position:relative;height:auto;min-height:0;overflow:visible}
-    .layer{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;min-height:100svh}
-    .controls,.dots,.progress,.scrollhint{display:none}.loaderbar i{animation:none}
-  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
-<noscript><style>.track{height:auto}.stage{position:relative;height:auto;overflow:visible}.layer{position:relative;opacity:1;visibility:visible;min-height:100svh}.preloader,.controls,.dots{display:none}</style></noscript>
 </head>
 <body>
-<div class="preloader" id="preloader" aria-hidden="true"><div><strong>BoostX LLC</strong><span>Opening the street view</span><div class="loaderbar"><i></i></div></div></div>
+<canvas id="scene" aria-label="Interactive 3D street showing a small business growing step by step"></canvas>
 <div class="progress" id="progress"></div>
 <header class="topbar">
   <div class="brand"><span class="brandmark">B</span> BoostX LLC</div>
-  <a class="topcta" href="#book">Book a free call</a>
+  <button class="topcta" id="topCta" type="button">Book a free call</button>
 </header>
 <nav class="dots" aria-label="Story progress"><i class="on"></i><i></i><i></i><i></i><i></i></nav>
 
-<main class="track" id="track">
-  <section class="stage" id="stage" aria-label="BoostX growth story">
-    <div class="floorgrid" aria-hidden="true"></div>
-    <div class="tunnel" id="tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-    <article class="layer" data-layer>
-      <div class="frame">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
-            <rect width="1200" height="720" fill="#bfe6ff"/><circle cx="1030" cy="105" r="58" fill="#ffd34d"/>
-            <ellipse cx="210" cy="105" rx="110" ry="34" fill="#fff" opacity=".85"/><ellipse cx="760" cy="82" rx="130" ry="36" fill="#fff" opacity=".75"/>
-            <rect y="545" width="1200" height="175" fill="#40536b"/><rect y="545" width="1200" height="18" fill="#d9e7f5"/>
-            <g fill="#fff"><rect x="40" y="625" width="110" height="12" rx="6"/><rect x="250" y="625" width="110" height="12" rx="6"/><rect x="460" y="625" width="110" height="12" rx="6"/><rect x="670" y="625" width="110" height="12" rx="6"/><rect x="880" y="625" width="110" height="12" rx="6"/></g>
-            <g>
-              <rect x="70" y="300" width="300" height="250" rx="18" fill="#fff3d6"/><path d="M55 305 L220 215 L385 305Z" fill="#ff6b57"/>
-              <rect x="105" y="335" width="230" height="58" rx="12" fill="#16b364"/><text x="220" y="374" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">GROCERY</text>
-              <rect x="115" y="425" width="82" height="92" rx="10" fill="#9edcff"/><rect x="238" y="425" width="82" height="125" rx="10" fill="#7a4a2b"/>
-              <circle cx="145" cy="455" r="17" fill="#ffb020"/><circle cx="178" cy="455" r="17" fill="#ff6b57"/><circle cx="161" cy="488" r="17" fill="#16b364"/>
-            </g>
-            <g>
-              <rect x="450" y="300" width="300" height="250" rx="18" fill="#eaf2ff"/><path d="M435 305 L600 215 L765 305Z" fill="#1463ff"/>
-              <rect x="485" y="335" width="230" height="58" rx="12" fill="#1463ff"/><text x="600" y="374" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">PLUMBER</text>
-              <path d="M545 500 v-62 a38 38 0 0 1 76 0 v18" fill="none" stroke="#19c2d8" stroke-width="24" stroke-linecap="round"/>
-              <circle cx="545" cy="515" r="24" fill="#ffb020"/><rect x="650" y="430" width="58" height="120" rx="10" fill="#315b8f"/>
-            </g>
-            <g>
-              <rect x="830" y="300" width="300" height="250" rx="18" fill="#e9fff4"/><path d="M815 305 L980 215 L1145 305Z" fill="#19c2d8"/>
-              <rect x="865" y="335" width="230" height="58" rx="12" fill="#0e9db3"/><text x="980" y="374" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">AC REPAIR</text>
-              <rect x="900" y="430" width="160" height="82" rx="16" fill="#fff" stroke="#b9d8e8" stroke-width="5"/>
-              <path d="M925 455h110M925 478h110" stroke="#19c2d8" stroke-width="10" stroke-linecap="round"/>
-              <path d="M930 545c25-18 55-18 80 0M1010 545c25-18 55-18 80 0" fill="none" stroke="#7ce3f2" stroke-width="8" stroke-linecap="round"/>
-            </g>
-          </svg>
-        </div>
-        <div class="copy">
-          <span class="eyebrow">Start here</span>
-          <h1>Small shop. Big dream.</h1>
-          <p>You work hard every day. The missing piece is a steady flow of customers who call, order and book.</p>
-          <div class="chips"><span class="chip">Grocery</span><span class="chip">Plumber</span><span class="chip">AC repair</span></div>
-        </div>
-        <div class="floatbadge fb1">More calls<small>Example story</small></div><div class="floatbadge fb2">More bookings<small>Step by step</small></div><div class="scrollhint">Scroll to step inside</div>
-      </div>
-    </article>
-
-    <article class="layer" data-layer>
-      <div class="frame">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
-            <rect width="1200" height="720" fill="#fff3d6"/><rect y="520" width="1200" height="200" fill="#e8c99a"/>
-            <rect x="90" y="120" width="360" height="300" rx="24" fill="#fff"/><rect x="90" y="120" width="360" height="62" rx="24" fill="#ff6b57"/>
-            <text x="270" y="162" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">TODAY</text>
-            <g fill="#eef2f7"><rect x="125" y="215" width="290" height="42" rx="12"/><rect x="125" y="278" width="290" height="42" rx="12"/><rect x="125" y="341" width="290" height="42" rx="12"/></g>
-            <text x="145" y="244" font-size="22" fill="#7b8aa0">10 AM</text><text x="300" y="244" font-size="22" font-weight="800" fill="#98a6b8">Empty</text>
-            <text x="145" y="307" font-size="22" fill="#7b8aa0">12 PM</text><text x="300" y="307" font-size="22" font-weight="800" fill="#98a6b8">Empty</text>
-            <text x="145" y="370" font-size="22" fill="#7b8aa0">3 PM</text><text x="300" y="370" font-size="22" font-weight="800" fill="#98a6b8">Empty</text>
-            <circle cx="650" cy="245" r="105" fill="#fff" stroke="#10233b" stroke-width="14"/>
-            <path d="M650 245 L650 175 M650 245 L710 280" stroke="#10233b" stroke-width="14" stroke-linecap="round"/>
-            <circle cx="650" cy="245" r="13" fill="#ff6b57"/>
-            <g transform="rotate(8 930 330)"><rect x="845" y="145" width="175" height="360" rx="34" fill="#10233b"/><rect x="862" y="178" width="141" height="290" rx="20" fill="#fff"/>
-            <circle cx="932" cy="255" r="38" fill="#ffe1dc"/><path d="M912 255c8-22 32-22 40 0c-8 18-32 18-40 0Z" fill="#ff6b57"/>
-            <text x="932" y="335" text-anchor="middle" font-size="25" font-weight="900" fill="#10233b">Missed call</text>
-            <text x="932" y="368" text-anchor="middle" font-size="19" fill="#7b8aa0">New customer</text>
-            <rect x="888" y="405" width="88" height="38" rx="19" fill="#ff6b57"/><text x="932" y="431" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">Call back</text></g>
-            <rect x="130" y="505" width="560" height="42" rx="16" fill="#8a5a34"/><rect x="165" y="545" width="28" height="95" fill="#6f4525"/><rect x="620" y="545" width="28" height="95" fill="#6f4525"/>
-            <g fill="#cbd8e6"><rect x="760" y="500" width="78" height="22" rx="10"/><rect x="775" y="430" width="16" height="78"/><rect x="807" y="430" width="16" height="78"/><rect x="770" y="522" width="14" height="95"/><rect x="818" y="522" width="14" height="95"/></g>
-          </svg>
-        </div>
-        <div class="copy">
-          <span class="eyebrow">The quiet problem</span>
-          <h2>Quiet hours cost money.</h2>
-          <p>Empty slots, missed calls and slow days make cash flow hard to plan. Good work needs a clear path to reach you.</p>
-          <div class="statrow"><div class="stat"><b><span data-count="3">0</span></b><span>empty slots today</span><em class="example">Example</em></div></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="layer" data-layer>
-      <div class="frame">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dff1ff"/><stop offset="1" stop-color="#eafff2"/></linearGradient></defs>
-            <rect width="1200" height="720" fill="url(#g3)"/>
-            <circle cx="600" cy="360" r="250" fill="#fff" opacity=".65"/><circle cx="600" cy="360" r="175" fill="#fff" opacity=".8"/>
-            <rect x="500" y="120" width="200" height="420" rx="38" fill="#10233b"/><rect x="520" y="158" width="160" height="340" rx="24" fill="#f7fbff"/>
-            <circle cx="600" cy="225" r="38" fill="#1463ff"/><text x="600" y="240" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">B</text>
-            <text x="600" y="300" text-anchor="middle" font-size="25" font-weight="900" fill="#10233b">BoostX</text>
-            <rect x="545" y="330" width="110" height="38" rx="19" fill="#16b364"/><text x="600" y="356" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">You are live</text>
-            <path d="M565 430l24 24 48-55" fill="none" stroke="#16b364" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-            <g font-family="system-ui" font-weight="900">
-              <rect x="105" y="150" width="285" height="92" rx="24" fill="#fff"/><circle cx="150" cy="196" r="25" fill="#ffb020"/><text x="150" y="207" text-anchor="middle" font-size="26" fill="#fff">1</text><text x="192" y="190" font-size="25" fill="#10233b">New order</text><text x="192" y="220" font-size="18" fill="#6b7d94">Grocery delivery</text>
-              <rect x="810" y="150" width="300" height="92" rx="24" fill="#fff"/><circle cx="855" cy="196" r="25" fill="#1463ff"/><text x="855" y="207" text-anchor="middle" font-size="24" fill="#fff">✓</text><text x="897" y="190" font-size="25" fill="#10233b">Booking set</text><text x="897" y="220" font-size="18" fill="#6b7d94">Plumber visit</text>
-              <rect x="120" y="455" width="310" height="92" rx="24" fill="#fff"/><circle cx="165" cy="501" r="25" fill="#19c2d8"/><text x="165" y="512" text-anchor="middle" font-size="23" fill="#fff">☎</text><text x="207" y="495" font-size="25" fill="#10233b">Service call</text><text x="207" y="525" font-size="18" fill="#6b7d94">AC check today</text>
-              <rect x="790" y="455" width="300" height="92" rx="24" fill="#10233b"/><text x="825" y="495" font-size="25" fill="#fff">Paid online</text><text x="825" y="525" font-size="18" fill="#bcd7ff">Money on the way</text><circle cx="1035" cy="501" r="25" fill="#16b364"/><text x="1035" y="512" text-anchor="middle" font-size="24" fill="#fff">$</text>
-            </g>
-            <path d="M390 196 C455 210 470 245 500 270 M810 196 C745 210 730 245 700 270 M430 501 C470 480 480 455 500 430 M790 501 C750 480 720 455 700 430" fill="none" stroke="#8fc7ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
-          </svg>
-        </div>
-        <div class="copy">
-          <span class="eyebrow">Join BoostX</span>
-          <h2>Then the phone starts ringing.</h2>
-          <p>Clear offers, easy booking and fast follow up turn nearby searches into real orders and service calls.</p>
-          <div class="statrow"><div class="stat"><b><span data-count="12">0</span></b><span>new calls today</span><em class="example">Example</em></div></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="layer" data-layer>
-      <div class="frame">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
-            <rect width="1200" height="720" fill="#eaf7ff"/><rect y="555" width="1200" height="165" fill="#40536b"/>
-            <rect x="70" y="250" width="430" height="310" rx="24" fill="#fff3d6"/><path d="M50 255 L285 150 L520 255Z" fill="#16b364"/>
-            <rect x="110" y="285" width="350" height="66" rx="14" fill="#16b364"/><text x="285" y="330" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">SUPER STORE</text>
-            <g><rect x="115" y="390" width="92" height="110" rx="12" fill="#9edcff"/><rect x="230" y="390" width="92" height="110" rx="12" fill="#ffe1a8"/><rect x="345" y="390" width="92" height="170" rx="12" fill="#7a4a2b"/>
-            <circle cx="142" cy="425" r="16" fill="#ff6b57"/><circle cx="178" cy="425" r="16" fill="#ffb020"/><circle cx="160" cy="462" r="16" fill="#16b364"/>
-            <rect x="250" y="420" width="52" height="14" rx="7" fill="#1463ff"/><rect x="250" y="450" width="52" height="14" rx="7" fill="#ff6b57"/><rect x="250" y="480" width="52" height="14" rx="7" fill="#16b364"/></g>
-            <g>
-              <rect x="585" y="390" width="250" height="112" rx="24" fill="#fff"/><path d="M835 420h72l58 48v34h-130Z" fill="#dceeff"/>
-              <rect x="615" y="420" width="150" height="44" rx="12" fill="#1463ff"/><text x="690" y="450" text-anchor="middle" font-size="23" font-weight="900" fill="#fff">BoostX Van</text>
-              <circle cx="650" cy="510" r="30" fill="#10233b"/><circle cx="650" cy="510" r="13" fill="#fff"/><circle cx="895" cy="510" r="30" fill="#10233b"/><circle cx="895" cy="510" r="13" fill="#fff"/>
-              <rect x="858" y="432" width="52" height="36" rx="8" fill="#9edcff"/>
-            </g>
-            <g>
-              <circle cx="1045" cy="330" r="28" fill="#f2b183"/><path d="M1005 455v-58a40 40 0 0 1 80 0v58Z" fill="#1463ff"/><rect x="1012" y="455" width="24" height="82" fill="#10233b"/><rect x="1054" y="455" width="24" height="82" fill="#10233b"/>
-              <circle cx="945" cy="355" r="24" fill="#c97b4a"/><path d="M912 465v-48a33 33 0 0 1 66 0v48Z" fill="#19c2d8"/><rect x="918" y="465" width="20" height="72" fill="#10233b"/><rect x="952" y="465" width="20" height="72" fill="#10233b"/>
-              <circle cx="1125" cy="355" r="24" fill="#8a5a3b"/><path d="M1092 465v-48a33 33 0 0 1 66 0v48Z" fill="#ffb020"/><rect x="1098" y="465" width="20" height="72" fill="#10233b"/><rect x="1132" y="465" width="20" height="72" fill="#10233b"/>
-            </g>
-            <path d="M120 650 C330 610 470 635 650 590 C820 548 960 575 1100 520" fill="none" stroke="#16b364" stroke-width="12" stroke-linecap="round"/>
-            <path d="M1055 512 L1105 515 L1092 562Z" fill="#16b364"/>
-          </svg>
-        </div>
-        <div class="copy">
-          <span class="eyebrow">Growth you can see</span>
-          <h2>More customers. Steadier weeks.</h2>
-          <p>The grocery becomes a super store. One technician becomes a team with vans, routes and a service center.</p>
-          <div class="statrow">
-            <div class="stat"><b><span data-count="48">0</span></b><span>orders this week</span><em class="example">Example</em></div>
-            <div class="stat"><b><span data-count="9">0</span></b><span>bookings this week</span><em class="example">Example</em></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="layer" data-layer id="book">
-      <div class="frame">
-        <div class="scene" aria-hidden="true">
-          <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
-            <defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10233b"/><stop offset="1" stop-color="#174a8b"/></linearGradient></defs>
-            <rect width="1200" height="720" fill="url(#g5)"/>
-            <g fill="#fff" opacity=".8"><circle cx="120" cy="90" r="3"/><circle cx="300" cy="60" r="2"/><circle cx="900" cy="80" r="3"/><circle cx="1080" cy="140" r="2"/><circle cx="720" cy="55" r="2"/></g>
-            <rect y="590" width="1200" height="130" fill="#0a1830"/>
-            <g>
-              <rect x="650" y="170" width="330" height="425" rx="26" fill="#eaf2ff"/>
-              <rect x="650" y="170" width="330" height="74" rx="26" fill="#1463ff"/>
-              <text x="815" y="218" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">BoostX</text>
-              <g fill="#bfe0ff"><rect x="690" y="280" width="62" height="52" rx="10"/><rect x="784" y="280" width="62" height="52" rx="10"/><rect x="878" y="280" width="62" height="52" rx="10"/>
-              <rect x="690" y="365" width="62" height="52" rx="10"/><rect x="784" y="365" width="62" height="52" rx="10" fill="#ffd34d"/><rect x="878" y="365" width="62" height="52" rx="10"/>
-              <rect x="690" y="450" width="62" height="52" rx="10"/><rect x="878" y="450" width="62" height="52" rx="10"/></g>
-              <rect x="772" y="475" width="86" height="120" rx="14" fill="#10233b"/>
-              <path d="M650 170 L815 92 L980 170Z" fill="#16b364"/>
-            </g>
-            <g opacity=".92"><rect x="500" y="330" width="150" height="265" rx="18" fill="#315b8f"/><rect x="980" y="350" width="135" height="245" rx="18" fill="#315b8f"/>
-            <g fill="#ffe1a8"><rect x="530" y="370" width="36" height="34" rx="7"/><rect x="585" y="370" width="36" height="34" rx="7"/><rect x="530" y="435" width="36" height="34" rx="7"/><rect x="1010" y="390" width="34" height="32" rx="7"/><rect x="1060" y="455" width="34" height="32" rx="7"/></g></g>
-            <path d="M90 640 C360 600 560 630 815 585 C950 562 1050 580 1140 545" fill="none" stroke="#16b364" stroke-width="10" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="copy">
-          <span class="eyebrow">Your next step</span>
-          <h2>Your business, built bigger.</h2>
-          <p>Start with one clear plan for more calls, more bookings and calmer cash flow. No confusing marketing words. Just the next step.</p>
-          <div class="ctarow">
-            <a class="cta primary" href="#book" aria-label="Book a free growth call">Book a free growth call</a>
-            <a class="cta whatsapp" href="https://wa.me/1234567890?text=Hello%20BoostX%20LLC.%20I%20want%20more%20calls%20and%20bookings%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
-          <p class="smallnote">WhatsApp number is a placeholder. Replace it before launch.</p>
-        </div>
-      </div>
-    </article>
-
+<main>
+  <section class="card on" data-card>
+    <span class="eyebrow">Start here</span><h1>Small shop. Big dream.</h1>
+    <p>You work hard every day. The missing piece is a steady flow of customers who call, order and book.</p>
+    <div class="chips"><span class="chip">Grocery</span><span class="chip">Plumber</span><span class="chip">AC repair</span></div>
+  </section>
+  <section class="card" data-card>
+    <span class="eyebrow">The quiet problem</span><h2>Quiet hours cost money.</h2>
+    <p>Empty slots, missed calls and slow days make cash flow hard to plan. Good work needs a clear path to reach you.</p>
+    <div class="statrow"><div class="stat"><b data-count="3">0</b><span>empty slots today</span><em class="example">Example</em></div></div>
+  </section>
+  <section class="card" data-card>
+    <span class="eyebrow">Join BoostX</span><h2>Then the phone starts ringing.</h2>
+    <p>Clear offers, easy booking and fast follow up turn nearby searches into real orders and service calls.</p>
+    <div class="statrow"><div class="stat"><b data-count="12">0</b><span>new calls today</span><em class="example">Example</em></div></div>
+  </section>
+  <section class="card" data-card>
+    <span class="eyebrow">Growth you can see</span><h2>More customers. Steadier weeks.</h2>
+    <p>The grocery becomes a super store. One technician becomes a team with vans, routes and a service center.</p>
+    <div class="statrow">
+      <div class="stat"><b data-count="48">0</b><span>orders this week</span><em class="example">Example</em></div>
+      <div class="stat"><b data-count="9">0</b><span>bookings this week</span><em class="example">Example</em></div>
+    </div>
+  </section>
+  <section class="card" data-card id="book">
+    <span class="eyebrow">Your next step</span><h2>Your business, built bigger.</h2>
+    <p>Start with one clear plan for more calls, more bookings and calmer cash flow. No confusing marketing words. Just the next step.</p>
+    <div class="ctarow">
+      <a class="cta primary" href="#book">Book a free growth call</a>
+      <a class="cta whatsapp" href="https://wa.me/1234567890?text=Hello%20BoostX%20LLC.%20I%20want%20more%20calls%20and%20bookings%20for%20my%20business." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+    <p class="smallnote">WhatsApp number is a placeholder. Replace it before launch.</p>
   </section>
 </main>
 
-<div class="controls" aria-label="Story controls">
-  <button class="skipbtn" id="skipBtn" type="button">Skip to offer</button>
-  <button class="nextbtn" id="nextBtn" type="button">Next</button>
-</div>
+<div class="hint" id="hint">Scroll to walk inside</div>
+<div class="controls"><button class="skip" id="skipBtn" type="button">Skip to offer</button><button class="next" id="nextBtn" type="button">Next</button></div>
+<div class="fallback" id="fallback"><strong>3D could not start on this device.</strong><p>Please try a newer browser, or use the Next button to read the story step by step.</p></div>
+<div class="track" id="track"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-  var layers=[].slice.call(document.querySelectorAll("[data-layer]"));
+  var cards=[].slice.call(document.querySelectorAll("[data-card]"));
   var dots=[].slice.call(document.querySelectorAll(".dots i"));
-  var progress=document.getElementById("progress");
+  var progressEl=document.getElementById("progress");
+  var hint=document.getElementById("hint");
   var nextBtn=document.getElementById("nextBtn");
   var skipBtn=document.getElementById("skipBtn");
-  var track=document.getElementById("track");
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lite=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
-  if(lite)document.body.classList.add("lite");
-
-  function hidePreloader(){document.getElementById("preloader").classList.add("done");}
-  window.addEventListener("load",function(){setTimeout(hidePreloader,250);});
-  setTimeout(hidePreloader,1600);
-
+  var current=0,targetP=0,shownP=0;
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
-  function setActive(index){
-    dots.forEach(function(d,i){d.classList.toggle("on",i===index);});
-    nextBtn.textContent=index>=layers.length-1?"Back to start":"Next";
-    skipBtn.style.display=index>=layers.length-1?"none":"";
-  }
-  function render(p){
-    var pos=p*(layers.length-1);
-    var active=clamp(Math.round(pos),0,layers.length-1);
-    layers.forEach(function(layer,i){
-      var d=pos-i;
-      var opacity=0,scale=.72,z=-260,visible=false;
-      if(d>=-1&&d<=1){
-        visible=true;
-        if(d<0){var t=ease(1+d);opacity=t;scale=.72+.28*t;z=-260+260*t;}
-        else{var u=ease(d);opacity=1-u;scale=1+.62*u;z=240*u;}
-      }
-      layer.style.opacity=opacity.toFixed(3);
-      layer.style.visibility=visible&&opacity>.01?"visible":"hidden";
-      var tilt=clamp(d,-1,1);layer.style.transform="translateZ("+z.toFixed(1)+"px) rotateX("+(tilt*4).toFixed(2)+"deg) rotateY("+(-tilt*5).toFixed(2)+"deg) scale("+scale.toFixed(4)+")";
-      layer.style.zIndex=String(20-Math.abs(Math.round(d*10)));
-      layer.querySelectorAll("[data-count]").forEach(function(el){
-        var target=Number(el.getAttribute("data-count"));
-        var local=clamp(1-Math.abs(d),0,1);
-        el.textContent=String(Math.round(target*ease(local)));
-      });
+  function maxScroll(){return Math.max(1,document.documentElement.scrollHeight-window.innerHeight);}
+  function goTo(i){i=clamp(i,0,4);window.scrollTo({top:maxScroll()*i/4,behavior:reduced?"auto":"smooth"});}
+  nextBtn.onclick=function(){goTo(current>=4?0:current+1);};
+  skipBtn.onclick=function(){goTo(4);};
+  document.getElementById("topCta").onclick=function(){goTo(4);};
+  function updateUI(p){
+    var pos=p*4;current=clamp(Math.round(pos),0,4);
+    cards.forEach(function(c,i){c.classList.toggle("on",i===current);});
+    dots.forEach(function(d,i){d.classList.toggle("on",i===current);});
+    progressEl.style.transform="scaleX("+p+")";
+    hint.style.opacity=p>.04?"0":"1";
+    nextBtn.textContent=current>=4?"Back to start":"Next";
+    skipBtn.style.display=current>=4?"none":"";
+    cards.forEach(function(c,i){
+      var local=clamp(1-Math.abs(pos-i),0,1);
+      c.querySelectorAll("[data-count]").forEach(function(el){el.textContent=String(Math.round(Number(el.dataset.count)*local));});
     });
-    progress.style.transform="scaleX("+p+")";
-    var rings=document.querySelectorAll("#tunnel i");
-    rings.forEach(function(r,i){var local=((p*4+i*.25)%1);var sc=.72+local*.55;r.style.transform="translate(-50%,-50%) scale("+sc.toFixed(3)+")";r.style.opacity=String(.25+.55*Math.sin(local*Math.PI));});
-    setActive(active);
-    return active;
+  }
+  window.addEventListener("scroll",function(){targetP=clamp(window.scrollY/maxScroll(),0,1);},{passive:true});
+  targetP=clamp(window.scrollY/maxScroll(),0,1);shownP=targetP;updateUI(shownP);
+
+  if(!window.THREE){document.getElementById("fallback").style.display="block";return;}
+  var canvas=document.getElementById("scene");
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+  catch(e){document.getElementById("fallback").style.display="block";return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+  var scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0xdff3ff,42,118);
+  var camera=new THREE.PerspectiveCamera(58,window.innerWidth/window.innerHeight,.1,220);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8fb7d9,.95));
+  var sun=new THREE.DirectionalLight(0xffffff,1.15);
+  sun.position.set(18,30,18);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;
+  scene.add(sun);
+
+  function mat(color,rough){return new THREE.MeshStandardMaterial({color:color,roughness:rough==null?.72:rough,metalness:.03});}
+  function box(w,h,d,color,x,y,z,parent){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));
+    m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;
+  }
+  function cyl(rt,rb,h,color,x,y,z,parent,seg){
+    var m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||20),mat(color));
+    m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;
+  }
+  function sphere(r,color,x,y,z,parent){
+    var m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),mat(color,.58));
+    m.position.set(x,y,z);m.castShadow=true;(parent||scene).add(m);return m;
+  }
+  function sign(text,w,h,bg,fg,x,y,z,parent){
+    var c=document.createElement("canvas");c.width=512;c.height=Math.round(512*h/w);
+    var g=c.getContext("2d");g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+    g.fillStyle=fg;g.textAlign="center";g.textBaseline="middle";
+    g.font="900 "+Math.min(76,c.height*.52)+"px system-ui, sans-serif";
+    var words=text.split("\n");words.forEach(function(line,i){g.fillText(line,c.width/2,c.height*(words.length===1?.5:(.32+i*.36)));});
+    var tex=new THREE.CanvasTexture(c);
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+    m.position.set(x,y,z);(parent||scene).add(m);return m;
   }
 
-  var current=0,targetP=0,shownP=0,raf=null;
-  function maxScroll(){return Math.max(1,track.offsetHeight-window.innerHeight);}
-  function readProgress(){targetP=clamp(window.scrollY/maxScroll(),0,1);}
-  function loop(){
-    shownP+=(targetP-shownP)*.14;
-    if(Math.abs(targetP-shownP)<.0005)shownP=targetP;
-    current=render(shownP);
-    if(shownP!==targetP)raf=requestAnimationFrame(loop);else raf=null;
-  }
-  function kick(){readProgress();if(!raf)raf=requestAnimationFrame(loop);}
+  // Ground, road and sidewalks along the whole journey
+  var ground=new THREE.Mesh(new THREE.PlaneGeometry(90,190),mat(0x9fd8a8,.95));
+  ground.rotation.x=-Math.PI/2;ground.position.set(0,-.02,-45);ground.receiveShadow=true;scene.add(ground);
+  box(11,.08,190,0x40536b,0,.02,-45);
+  box(3,.12,190,0xe8eef5,-7,.05,-45);box(3,.12,190,0xe8eef5,7,.05,-45);
+  for(var rz=24;rz>-112;rz-=6)box(.35,.04,2.6,0xffffff,0,.09,rz);
 
-  function goTo(index){
-    index=clamp(index,0,layers.length-1);
-    var y=maxScroll()*(index/(layers.length-1));
-    window.scrollTo({top:y,behavior:reduced?"auto":"smooth"});
+  var people=[],floaters=[],vans=[];
+  function person(x,z,shirt,skin,pants,wave){
+    var g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+    cyl(.17,.2,1.05,pants,-.24,.55,0,g);cyl(.17,.2,1.05,pants,.24,.55,0,g);
+    box(.34,.16,.58,0x24344d,-.24,.08,.12,g);box(.34,.16,.58,0x24344d,.24,.08,.12,g);
+    var torso=cyl(.48,.58,1.25,shirt,0,1.68,0,g,24);torso.scale.z=.72;
+    sphere(.43,skin,0,2.72,0,g);
+    var hair=sphere(.45,0x2b211c,0,2.86,-.05,g);hair.scale.set(1,.62,1);
+    sphere(.045,0x17202c,-.15,2.76,.4,g);sphere(.045,0x17202c,.15,2.76,.4,g);
+    sphere(.07,0xe8a37c,0,2.62,.43,g);
+    function arm(side){
+      var pivot=new THREE.Group();pivot.position.set(side*.55,2.18,0);g.add(pivot);
+      var a=cyl(.13,.15,1.05,shirt,0,-.48,0,pivot);a.scale.z=.8;
+      sphere(.16,skin,0,-1.05,0,pivot);
+      pivot.rotation.z=side*.18;return pivot;
+    }
+    var left=arm(-1),right=arm(1);
+    if(wave)right.rotation.z=-2.55;
+    people.push({g:g,left:left,right:right,wave:!!wave,phase:Math.random()*6.28,baseY:0});
+    return g;
   }
-  nextBtn.addEventListener("click",function(){goTo(current>=layers.length-1?0:current+1);});
-  skipBtn.addEventListener("click",function(){goTo(layers.length-1);});
-  document.querySelector(".topcta").addEventListener("click",function(e){e.preventDefault();goTo(layers.length-1);});
-
-  if(reduced){
-    layers.forEach(function(layer){layer.querySelectorAll("[data-count]").forEach(function(el){el.textContent=el.getAttribute("data-count");});});
-    return;
+  function tree(x,z,s){
+    cyl(.18*s,.25*s,1.5*s,0x7a4a2b,x,.75*s,z);
+    sphere(1.05*s,0x1fae62,x,2.15*s,z);sphere(.78*s,0x35c978,x-.65*s,1.75*s,z);sphere(.78*s,0x35c978,x+.65*s,1.8*s,z);
   }
-
-  if(window.gsap&&window.ScrollTrigger){
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.create({
-      trigger:track,start:"top top",end:"bottom bottom",scrub:.35,
-      onUpdate:function(self){targetP=self.progress;if(!raf)raf=requestAnimationFrame(loop);}
+  function shop(x,z,w,h,color,roof,label,signColor){
+    var g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+    box(w,h,5,color,0,h/2,0,g);
+    var r=box(w+1,.45,6,roof,0,h+.35,0,g);r.rotation.z=.06;
+    sign(label,w*.72,1.05,signColor,"#ffffff",0,h-.85,2.56,g);
+    box(w*.3,h*.38,.12,0x9edcff,-w*.24,h*.34,2.56,g);
+    box(w*.24,h*.52,.14,0x6f4525,w*.25,h*.27,2.56,g);
+    for(var i=0;i<6;i++)box(w*.13,.16,1.25,i%2?0xffffff:roof,-w*.36+i*w*.145,h*.62,3.05,g);
+    return g;
+  }
+  function doorFrame(z,color){
+    box(.45,8,.45,color,-4.6,4,z);box(.45,8,.45,color,4.6,4,z);box(9.65,.45,.45,color,0,8,z);
+    var glow=box(9.2,.16,.16,0xffffff,0,7.65,z+.28);glow.material=new THREE.MeshBasicMaterial({color:color});
+  }
+  function van(x,z,color,label){
+    var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-.18;scene.add(g);
+    box(4.8,2.35,2.25,0xffffff,-.7,1.55,0,g);
+    box(1.7,1.75,2.15,color,2.45,1.25,0,g);
+    box(1.15,.8,.1,0x9edcff,2.75,1.72,1.12,g);
+    sign(label,3.2,.82,"#1463ff","#ffffff",-.7,1.9,1.16,g);
+    [[-2.15,1.12],[2.25,1.12],[-2.15,-1.12],[2.25,-1.12]].forEach(function(p){
+      var wheel=cyl(.52,.52,.32,0x17202c,p[0],.52,p[1],g,24);wheel.rotation.x=Math.PI/2;
+      var hub=cyl(.22,.22,.36,0xffffff,p[0],.52,p[1],g,20);hub.rotation.x=Math.PI/2;
     });
-  }else{
-    window.addEventListener("scroll",kick,{passive:true});
+    vans.push({g:g,x:x,phase:Math.random()*6});
+    return g;
   }
-  window.addEventListener("resize",kick);
-  kick();
+  function card3d(text,sub,x,y,z,color){
+    var g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+    box(4.6,1.55,.22,0xffffff,0,0,0,g);
+    sphere(.42,color,-1.75,0,.18,g);
+    sign(text+"\n"+sub,3.35,1.25,"#ffffff","#10233b",.45,0,.14,g);
+    floaters.push({g:g,y:y,phase:Math.random()*6});
+    return g;
+  }
+
+  // Scene 1: street with three small businesses
+  shop(-10.5,-2,8,6.2,0xfff3d6,0xff6b57,"GROCERY","#16b364");
+  shop(10.5,-2,8,6.2,0xeaf2ff,0x1463ff,"PLUMBER","#1463ff");
+  shop(-10.5,-15,8,6.2,0xe9fff4,0x19c2d8,"AC REPAIR","#0e9db3");
+  shop(10.5,-15,8,6.2,0xfff0f0,0xffb020,"CAFE","#ff6b57");
+  person(-5.2,2,0x16b364,0xf2b183,0x24344d,true);
+  person(5.4,1,0x1463ff,0xc97b4a,0x24344d,false);
+  person(-5.6,-10,0x19c2d8,0x8a5a3b,0x24344d,false);
+  tree(-7.5,6,1);tree(7.5,6,1.1);tree(-7.5,-20,.95);tree(7.5,-20,1);
+  doorFrame(-8,0xffb020);
+
+  // Scene 2: quiet inside, empty slots and missed call
+  box(.5,8,16,0xffe1a8,-8.5,4,-27);box(.5,8,16,0xffe1a8,8.5,4,-27);
+  box(9,1.15,2.2,0x8a5a34,-4.8,.75,-29);box(9.4,.25,2.5,0xa96f3f,-4.8,1.42,-29);
+  person(-4.8,-31.5,0xff6b57,0xf2b183,0x40536b,false);
+  sign("TODAY\nEmpty  Empty  Empty",5.6,3.2,"#ffffff","#7b8aa0",-8.15,4.7,-27).rotation.y=Math.PI/2;
+  var clock=new THREE.Group();clock.position.set(5.8,5.2,-31);scene.add(clock);
+  var face=cyl(1.55,1.55,.22,0xffffff,0,0,0,clock,36);face.rotation.x=Math.PI/2;
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(1.55,.13,12,40),mat(0x10233b));clock.add(rim);
+  var hand=box(.12,1.15,.08,0xff6b57,0,.45,.18,clock);
+  var phone2=new THREE.Group();phone2.position.set(5.2,2.7,-25);phone2.rotation.y=-.35;scene.add(phone2);
+  box(2.25,4.4,.28,0x10233b,0,0,0,phone2);
+  sign("Missed call\nNew customer",1.95,3.7,"#ffffff","#10233b",0,0,.17,phone2);
+  for(var ci=0;ci<3;ci++){box(1.1,.18,1.1,0xcbd8e6,3.8+ci*1.7,.75,-20.5);box(1.1,1.25,.18,0xcbd8e6,3.8+ci*1.7,1.35,-21);}
+  doorFrame(-34,0xff6b57);
+
+  // Scene 3: BoostX orders, bookings and calls
+  var phone3=new THREE.Group();phone3.position.set(5.4,3.1,-49);phone3.rotation.y=-.3;scene.add(phone3);
+  box(2.7,5.3,.32,0x10233b,0,0,0,phone3);
+  sign("BoostX\nYou are live",2.35,4.55,"#f7fbff","#1463ff",0,0,.2,phone3);
+  card3d("New order","Grocery delivery",-5.4,5.4,-46,0xffb020);
+  card3d("Booking set","Plumber visit",-5.8,3.2,-50,0x1463ff);
+  card3d("Service call","AC check today",5.2,6.2,-54,0x19c2d8);
+  person(-4.6,-43,0x16b364,0xf2b183,0x24344d,true);
+  person(4.7,-44,0x7c5cff,0xc97b4a,0x24344d,true);
+  for(var bi=0;bi<5;bi++)box(1.15,1.15,1.15,bi%2?0xffd34d:0xffb020,-6.5+bi*1.35,.58,-40.5);
+  doorFrame(-58,0x16b364);
+
+  // Scene 4: super store, team and vans
+  shop(-11,-70,11,8.5,0xfff3d6,0x16b364,"SUPER STORE","#16b364");
+  shop(11.5,-76,9,7.5,0xeaf2ff,0x1463ff,"SERVICE CENTER","#1463ff");
+  van(6.8,-66,0x19c2d8,"BoostX Van");
+  van(-6.9,-79,0x1463ff,"BoostX Van");
+  person(-4.8,-64,0x1463ff,0xf2b183,0x24344d,true);
+  person(4.9,-62,0x19c2d8,0xc97b4a,0x24344d,false);
+  person(6.4,-62.5,0xffb020,0x8a5a3b,0x24344d,true);
+  tree(-7.5,-58,1);tree(7.5,-84,1.1);
+  doorFrame(-84,0x1463ff);
+
+  // Scene 5: bigger business building
+  var tower=new THREE.Group();tower.position.set(0,0,-104);scene.add(tower);
+  box(15,24,8,0xeaf2ff,0,12,0,tower);
+  box(16,2.2,9,0x1463ff,0,24.6,0,tower);
+  sign("BoostX",10,2.4,"#1463ff","#ffffff",0,21.5,4.08,tower);
+  for(var fy=0;fy<5;fy++)for(var fx=0;fx<4;fx++){
+    var win=box(2.15,2.15,.12,(fx+fy)%3?0xbfe0ff:0xffd34d,-5.1+fx*3.4,5+fy*3.4,4.08,tower);
+    win.material=new THREE.MeshBasicMaterial({color:(fx+fy)%3?0xbfe0ff:0xffd34d});
+  }
+  box(3.4,5.2,.2,0x10233b,0,2.6,4.1,tower);
+  box(7,13,6,0x315b8f,-11,6.5,-101);box(7,11,6,0x315b8f,11,5.5,-101);
+  person(-4.6,-91,0x16b364,0xf2b183,0x24344d,true);
+  person(4.6,-91,0x1463ff,0xc97b4a,0x24344d,true);
+  tree(-7.5,-92,1.15);tree(7.5,-92,1.15);
+
+  // Soft clouds made from spheres
+  for(var cli=0;cli<8;cli++){
+    var cloud=new THREE.Group();cloud.position.set(-22+cli*6,14+(cli%3)*2,14-cli*15);scene.add(cloud);
+    sphere(2.2,0xffffff,0,0,0,cloud);sphere(1.6,0xffffff,-1.8,-.25,0,cloud);sphere(1.7,0xffffff,1.8,-.2,0,cloud);
+    cloud.children.forEach(function(m){m.material=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.88});m.castShadow=false;});
+    floaters.push({g:cloud,y:cloud.position.y,phase:cli});
+  }
+
+  function resize(){
+    camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<680?1.5:1.75));
+  }
+  window.addEventListener("resize",resize);resize();
+
+  var clockT=new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    var t=reduced?0:clockT.getElapsedTime();
+    shownP+=(targetP-shownP)*(reduced?1:.075);
+    if(Math.abs(targetP-shownP)<.0004)shownP=targetP;
+    updateUI(shownP);
+    var z=27-shownP*112;
+    camera.position.set(Math.sin(shownP*Math.PI*2)*1.15,4.35+Math.sin(shownP*Math.PI*3)*.35,z);
+    camera.lookAt(0,3.35,z-18);
+    sun.position.set(camera.position.x+18,30,camera.position.z+16);
+    sun.target.position.set(0,0,z-18);sun.target.updateMatrixWorld();
+    people.forEach(function(p,i){
+      p.g.position.y=reduced?0:Math.abs(Math.sin(t*2.2+p.phase))*.07;
+      if(p.wave&&!reduced)p.right.rotation.z=-2.55+Math.sin(t*5+p.phase)*.38;
+      if(!reduced)p.left.rotation.x=Math.sin(t*2.2+p.phase)*.16;
+    });
+    floaters.forEach(function(f){if(!reduced)f.g.position.y=f.y+Math.sin(t*1.5+f.phase)*.22;});
+    vans.forEach(function(v){if(!reduced)v.g.position.x=v.x+Math.sin(t*.7+v.phase)*.22;});
+    if(!reduced)hand.rotation.z=-t*.7;
+    renderer.render(scene,camera);
+  }
+  animate();
 })();
 </script>
 </body>
