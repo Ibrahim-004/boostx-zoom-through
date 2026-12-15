@@ -1,6 +1,6 @@
-# BoostX LLC Three.js Ghibli Style Website Prompt
+# BoostX LLC Rust Ghibli Style Website Prompt
 
-Build a scroll driven zoom through 3D website for BoostX LLC with Three.js.
+Build a scroll driven zoom through 3D website for BoostX LLC with Rust compiled to WebAssembly and wgpu rendering. Use a small HTML and CSS shell only for text cards, buttons and the final CTA.
 
 Audience: grocery shopkeepers, plumbers, AC mechanics and local service providers. They do not understand complex marketing words. Show real calls, orders, bookings, steady cash flow and visible growth in simple English first. Bengali version later.
 
@@ -15,6 +15,6 @@ Story flow:
 4. Growth: grocery becomes a super store with full shelves and customers. Plumber and AC mechanic become a team with service vans and a service center.
 5. Final: a bigger business building with BoostX sign, happy team, clear CTA to book a free growth call and chat on WhatsApp with a placeholder number.
 
-Rules: every invented number must show a clear Example label. No fake client names. No fake testimonials. Mobile first, smooth touch scroll, Next and Skip buttons, reduced motion support, light performance, system font, one HTML file.
+Rules: every invented number must show a clear Example label. No fake client names. No fake testimonials. Mobile first, smooth touch scroll, Next and Skip buttons, reduced motion support, light performance, system font, a light static deploy.
 
 Deploy: push to GitHub and deploy on Vercel. Verify the live link before reporting success.
