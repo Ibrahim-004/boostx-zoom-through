@@ -662,14 +662,23 @@ impl Renderer {
         let surface = instance
             .create_surface(wgpu::SurfaceTarget::Canvas(canvas))
             .map_err(|e| JsValue::from_str(&format!("surface: {e}")))?;
-        let adapter = instance
+        let mut adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
-                power_preference: wgpu::PowerPreference::HighPerformance,
+                power_preference: wgpu::PowerPreference::LowPower,
                 compatible_surface: Some(&surface),
                 force_fallback_adapter: false,
             })
-            .await
-            .ok_or_else(|| JsValue::from_str("adapter not found"))?;
+            .await;
+        if adapter.is_none() {
+            adapter = instance
+                .request_adapter(&wgpu::RequestAdapterOptions {
+                    power_preference: wgpu::PowerPreference::LowPower,
+                    compatible_surface: Some(&surface),
+                    force_fallback_adapter: true,
+                })
+                .await;
+        }
+        let adapter = adapter.ok_or_else(|| JsValue::from_str("adapter not found"))?;
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
                 label: Some("boostx rust device"),
@@ -896,6 +905,9 @@ pub fn start(canvas: web_sys::HtmlCanvasElement) {
                     if let Some(doc) = window.document() {
                         if let Some(el) = doc.get_element_by_id("fallback") {
                             let _ = el.set_attribute("style", "display:block");
+                            if let Some(msg) = doc.get_element_by_id("fallbackMsg") {
+                                msg.set_text_content(Some(&format!("Rust 3D error: {:?}", e)));
+                            }
                         }
                     }
                 }

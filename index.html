@@ -98,7 +98,7 @@
 
 <div class="hint" id="hint">Scroll to walk inside</div>
 <div class="controls"><button class="skip" id="skipBtn" type="button">Skip to offer</button><button class="next" id="nextBtn" type="button">Next</button></div>
-<div class="fallback" id="fallback"><strong>3D could not start on this device.</strong><p>Please try a newer browser, or use the Next button to read the story step by step.</p></div>
+<div class="fallback" id="fallback"><strong>3D could not start on this device.</strong><p id="fallbackMsg">Please try a newer browser, or use the Next button to read the story step by step.</p></div>
 <div class="track" id="track"></div>
 
 <script type="module">
@@ -150,7 +150,7 @@ init().then(()=>{
   start(document.getElementById("scene"));
 }).catch(err=>{
   console.error(err);
-  document.getElementById("fallback").style.display="block";
+  document.getElementById("fallback").style.display="block";document.getElementById("fallbackMsg").textContent="Rust load error: "+String(err);
 });
 </script>
 </body>
