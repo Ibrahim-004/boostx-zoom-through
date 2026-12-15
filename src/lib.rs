@@ -656,7 +656,7 @@ impl Renderer {
     async fn new(canvas: web_sys::HtmlCanvasElement) -> Result<Self, JsValue> {
         let (width, height) = SIZE.with(|s| *s.borrow());
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
-            backends: wgpu::Backends::BROWSER_WEBGPU | wgpu::Backends::GL,
+            backends: wgpu::Backends::GL,
             ..Default::default()
         });
         let surface = instance
