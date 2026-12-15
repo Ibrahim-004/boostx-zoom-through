@@ -96,8 +96,8 @@ impl Builder {
         self.box_at([x, y, z], [w, h, d], color, [0.0, 0.0, 0.0]);
     }
     fn sphere(&mut self, center: V3, radii: V3, color: u32) {
-        let lat = 12;
-        let lon = 16;
+        let lat = 9;
+        let lon = 12;
         let point = |i: usize, j: usize| -> V3 {
             let theta = (i as f32 / lat as f32) * std::f32::consts::PI;
             let phi = (j as f32 / lon as f32) * std::f32::consts::TAU;
@@ -785,10 +785,10 @@ impl Renderer {
             multiview: None,
             cache: None,
         });
-        // 4 MB dynamic vertex buffer, rebuilt each frame for animation
+        // 32 MB dynamic vertex buffer, rebuilt each frame for animation
         let vertex_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("vertices"),
-            size: 4 * 1024 * 1024,
+            size: 32 * 1024 * 1024,
             usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
@@ -887,7 +887,8 @@ impl Renderer {
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, &self.bind_group, &[]);
             pass.set_vertex_buffer(0, self.vertex_buffer.slice(..));
-            pass.draw(0..verts.len() as u32, 0..1);
+            let max_verts=(self.vertex_buffer.size() as usize)/std::mem::size_of::<Vertex>();
+            pass.draw(0..verts.len().min(max_verts) as u32, 0..1);
         }
         self.queue.submit(Some(encoder.finish()));
         frame.present();
